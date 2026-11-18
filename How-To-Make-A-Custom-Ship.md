@@ -24,11 +24,15 @@ Make your own, or find one you have the rights to share. Unity takes FBX and OBJ
 ### 2) Create a new ship from the template
 **Tools > BGVR2 > New Ship From Template**. This makes `Assets/Workspace/my-ship/my-ship.prefab`, a placeholder destroyer with stats copied from a stock destroyer so it starts out balanced. Rename the folder and prefab to your ship, then double-click the prefab to open it for editing.
 
+Want to see a finished one first? Open **Assets/Samples/Sample Ship/Sample Destroyer**, see [Samples](Samples).
+
 ### 3) Bring the model into Unity along with all of its textures
 Copy the model and its textures into your ship's folder under `Assets/Workspace`.
 
 ### 4) Load your model into the prefab
 Delete the placeholder hull pieces under **body** and drag your model in as a child of **body**.
+
+![](images/ship-hierarchy.png)
 
 The prefab structure looks like this:
 
@@ -45,6 +49,8 @@ my-ship              ModShip component (stats)
 ```
 
 The nose of the ship points along **+Z** (the blue arrow).
+
+![](images/ship-scene.png)
 
 ### 4B) Set up the materials
 Use **Universal Render Pipeline/Lit** (or Simple Lit) materials. Hook up the base texture, normal map and emission if it has them. Custom shaders show up pink in the game or only render in one eye in VR, so stick to the URP ones.
@@ -85,6 +91,8 @@ CTRL+S, then exit prefab editing with the back arrow above the hierarchy.
 
 ### 12) Open the Mod Builder
 **Tools > BGVR2 Mod Builder** and pick your ship from the **Ship** dropdown. The box at the top shows what stock ships of the same length look like, so you can see if your stats are way off.
+
+![](images/builder-ship.png)
 
 Press these in order:
 1. **Auto Size** sets the ship size from your model. This is used for the shield bubble and a few other things.

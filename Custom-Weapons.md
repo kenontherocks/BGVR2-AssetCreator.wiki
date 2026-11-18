@@ -1,7 +1,7 @@
 # Making A Custom Weapon
 A custom weapon is a new item in the shop and the equipment rack. You pick what kind of weapon it is (the archetype) and the game builds it on one of its own weapons of that kind, so firing, bullets and impacts work like the stock ones. You decide how it looks, sounds and how hard it hits.
 
-Weapons are always part of a ship mod. They ride along in the ship's bundle.
+Weapons are always part of a ship mod. They ride along in the ship's bundle. See **Sample Twin Cannon** in [Samples](Samples) for a finished one.
 
 ### 1) Create a weapon from the template
 Select your ship prefab, then **Tools > BGVR2 > New Weapon From Template**. This makes a placeholder turret next to your ship and adds it to the ship's **Weapons** list.
@@ -22,6 +22,9 @@ On **ModWeapon**:
 * **Fire Sounds** and **Impact Sounds** are picked at random each shot. Beam loops can't be replaced.
 
 ### 4) Put your model in
+![](images/weapon-scene.png)
+![](images/weapon-hierarchy.png)
+
 The weapon model looks like this:
 
 ```

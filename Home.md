@@ -11,6 +11,7 @@ Getting started: [How To Make A Custom Ship](How-To-Make-A-Custom-Ship)
 * [Custom Fighters](Custom-Fighters)
 * [Custom Bridge Crew](Custom-Bridge-Crew)
 * [Publishing To mod.io](Publishing-Your-Mod)
+* [Samples](Samples) (a finished example of each mod type)
 
 ## Reference
 * [BGVR2 Equipment List](BGVR2-Equipment-List)

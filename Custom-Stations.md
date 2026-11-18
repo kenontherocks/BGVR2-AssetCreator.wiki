@@ -24,6 +24,11 @@ Engine and reactor slots aren't needed. You can still give a station turrets.
 * **Open World Chance**: how often that happens, 0 to 1. 0.25 is one in four.
 
 ### 4) Add docking points
+![](images/station-scene.png)
+![](images/station-hierarchy.png)
+
+The **Sample Station** in [Samples](Samples) has one dock of each kind.
+
 Ships dock at empty objects under **body** that have a **ModDock** component. The game puts its standard dock at each one.
 * Put the point on the hull where ships should dock.
 * Rotate it so the **blue arrow (+Z) points away from the station**. That's the way ships come in. The scene view draws a 300m approach line, keep it clear of your own hull.

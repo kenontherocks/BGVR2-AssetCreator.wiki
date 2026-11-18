@@ -7,6 +7,7 @@
 * [Custom Fighters](Custom-Fighters)
 * [Custom Bridge Crew](Custom-Bridge-Crew)
 * [Publishing To mod.io](Publishing-Your-Mod)
+* [Samples](Samples)
 
 **Reference**
 * [Equipment List](BGVR2-Equipment-List)

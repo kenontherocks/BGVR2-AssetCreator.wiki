@@ -5,6 +5,9 @@ A fighter squadron is a hangar item like the stock Fighter Bay. The craft are st
 Select your ship prefab, then **Tools > BGVR2 > New Fighter From Template**. This makes a placeholder craft and a laser for it next to your ship, and adds both to the ship's **Fighters** and **Weapons** lists.
 
 ### 2) Put your model in
+![](images/fighter-scene.png)
+![](images/fighter-hierarchy.png)
+
 ```
 My Fighter Wing    ModFighter
 ├─ body            your model, nose along +Z, about 10-20m long

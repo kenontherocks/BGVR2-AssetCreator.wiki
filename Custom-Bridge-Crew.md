@@ -8,6 +8,8 @@ A crew pack replaces how the crew at the bridge consoles look. They keep their v
 Your model needs a Humanoid rig: select the model file, go to **Rig** and set **Animation Type** to **Humanoid**. Check that the bone mapping is green.
 
 ### 3) Set up the crew prefab
+![](images/crew-scene.png)
+
 * The root holds **ModCrew** and an **Animator** with your model's avatar. The game swaps in its own animations.
 * Feet at the root's origin, facing **+Z** toward the console.
 * Between 1.5m and 2.1m tall.
@@ -26,6 +28,8 @@ Open the Mod Builder's crew section and press **Add crew model** for each charac
 **At console** drops a crew member onto a stand-in console and chair at the game's real size, so you can see if they float, sink or clip.
 
 ### 6) Build it
+![](images/builder-crew.png)
+
 **Validate**, **Preview**, then **BUILD CREW PACK**. Install and publish it the same way as a ship.
 
 ### Keep them light
