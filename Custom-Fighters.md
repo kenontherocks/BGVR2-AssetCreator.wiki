@@ -1,0 +1,30 @@
+# Making A Custom Fighter Squadron
+A fighter squadron is a hangar item like the stock Fighter Bay. The craft are still the game's fighters with the same AI, formations and co-op, only the model, engine glow, stats and weapon change.
+
+### 1) Create a fighter from the template
+Select your ship prefab, then **Tools > BGVR2 > New Fighter From Template**. This makes a placeholder craft and a laser for it next to your ship, and adds both to the ship's **Fighters** and **Weapons** lists.
+
+### 2) Put your model in
+```
+My Fighter Wing    ModFighter
+├─ body            your model, nose along +Z, about 10-20m long
+├─ engine flares   optional, empty points at the nozzles
+└─ holo            optional, low poly copy for the holomap
+```
+Keep each craft under about 3,000 triangles. Six or more fly at once.
+
+To make the **holo** model, select the prefab and use **Tools > BGVR2 > Make Holo Model (selected fighter)**.
+
+### 3) Fill out ModFighter
+* **Archetype**: Fighter (dogfighter), Bomber (anti-ship missiles) or Gunship (heavier cannons)
+* **Title** is the hangar item's name, and what you type into the hangar slot's **Default Equipment**
+* **Cost**, **Health**, **Speed**: 0 uses the stock value
+* **Squadron Size**: craft per squadron, up to 12 (stock is 6)
+* **Weapon**: a stock small weapon like `LBT`, `LCT` or `LML`, or one of your mod's weapons
+* Death sounds, an engine loop, and flare colour options
+
+### 4) Give your ship a hangar
+Add a slot with the `hangar` tag and set its **Default Equipment** to your squadron's **Title**.
+
+# Join the Discord
+Modding support: https://discord.gg/4aCZ56W
