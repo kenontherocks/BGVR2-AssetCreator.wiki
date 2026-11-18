@@ -15,6 +15,7 @@ Getting started: [How To Make A Custom Ship](How-To-Make-A-Custom-Ship)
 
 ## Reference
 * [BGVR2 Equipment List](BGVR2-Equipment-List)
+* [Stock Ships](Stock-Ships)
 * [Balance Guide](Balance-Guide)
 * [Quest Performance](Quest-Performance)
 * [Troubleshooting](Troubleshooting)
