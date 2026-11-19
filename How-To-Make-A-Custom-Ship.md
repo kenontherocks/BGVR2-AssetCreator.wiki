@@ -61,8 +61,12 @@ Each unit in Unity is 1 meter. Find out how long your ship should be and scale y
 ### 6) Position your engine flares
 Move the children of **engine flares** onto your engine nozzles, pointing backwards. Duplicate (CTRL+D) or delete them to match the number of engines. On ModShip you can turn on **Override Flare Color** to give the flares a fixed colour instead of the fleet's team colour.
 
+![](images/ship-flares.png)
+
 ### 7) Position the bridge pos
 Move **bridge pos** to where the bridge should sit. It's best to put it a bit forward and above where it would really be, so the player isn't stuck inside the hull.
+
+![](images/ship-bridge.png)
 
 ### 8) Set up weapons and components
 Duplicate, delete and move the slots under **equipment**. Each slot has a **ModSlot** component:
@@ -71,6 +75,10 @@ Duplicate, delete and move the slots under **equipment**. Each slot has a **ModS
 * **Arc** is the turret's firing arc: 360 all around, 180 the front half. The scene view draws the arc.
 
 Weapons can face any direction, and that direction is their starting zero arc position. Every ship needs an `engine` slot and a `reactor` slot.
+
+In the scene view, weapon slots are drawn as orange boxes and component slots as green boxes. The line out the front is the zero arc direction, and turrets with less than 360 also show the edges of their arc:
+
+![](images/ship-slot.png)
 
 ### 9) Fill out the ship stats
 Select the root and fill out **ModShip**. Hover over each field for a tooltip.
