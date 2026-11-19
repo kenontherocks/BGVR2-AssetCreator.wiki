@@ -174,6 +174,7 @@ Every action has `"do"`. Any action can also have `ifFlags` / `ifNotFlags` to ru
 | `setFlag` | flag |
 | `credits` | value (negative takes credits) |
 | `giveItem` | name (default `Jump Fuel`), count |
+| `takeItems` | value (share taken, 0 to 1, default 0.5), optional name. Every player fleet loses that share of each item in its cargo, rounded down. With `name`, only that item is taken |
 | `wait` | time (seconds) |
 | `goto` | goto: `["step-id"]` |
 | `complete` | outcome: `success` or `failed` |
