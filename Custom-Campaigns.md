@@ -155,7 +155,13 @@ A music mod is its own small mod with `"type": "music"` in `mod.json`, a `music.
 2. Start the game and check **Options > Mods**. Mistakes in `campaign.json` (unknown mission, a `next` that points nowhere, a mission that can't be reached, a bad faction or colour) are listed on your mod there, and the campaign is hidden until they're fixed.
 3. Start a **New Open World** game and pick your campaign.
 
-Campaigns are single player for now. A save made with a campaign shows **Needs mod** and can't be loaded if the mod is missing.
+If one of the campaign's missions fails its check, the whole campaign won't load, so fix mission errors first.
+
+Campaigns are single player for now. A save made with a campaign can't be loaded until its mod works again:
+* **Needs mod**: the mod isn't installed. The save's details list it as "(missing)".
+* **Mod has errors**: the mod is installed but broken. The save list shows the first error, and the details list the mod as "(has errors)".
+
+See [Troubleshooting](Custom-Missions#troubleshooting) on the Custom Missions page.
 
 ### Publishing
 Zip the mod folder and upload it to mod.io with both Windows and Oculus ticked. If your campaign uses ship, crew or music mods, publish those as their own mods and list them in `requiresMods`. See [Publishing To mod.io](Publishing-Your-Mod).

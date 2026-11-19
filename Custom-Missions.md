@@ -130,7 +130,10 @@ Every action has `"do"`. Any action can also have `ifFlags` / `ifNotFlags` to ru
 | `objective` | key, text, done (true ticks it off) |
 | `removeObjective` | key |
 
-**Spawning** (these, plus `relation`, `invincible` and `holdFire`, can go in `spawn`)
+**Spawning**
+
+`spawn` runs while the sector loads, so it only takes `fleet`, `ship`, `hunters`, `guards`, `flagshipCaptain`, `nebulas`, `jamming`, `warpInPoint`, `relation`, `invincible` and `holdFire`. Anything else, such as `capturers`, `support` or `defendArea`, goes at the start of your first step instead. A mission that breaks this fails the check and is skipped.
+
 | Action | Fields |
 | --- | --- |
 | `fleet` | id, name, faction, relation (`friendly`, `neutral`, `hostile`), escort (`flagship` or a ship id to form up on) |
@@ -214,7 +217,14 @@ Copy the folder to the game's mods folder:
 
 `C:\Users\[yourname]\AppData\LocalLow\SpaceOwl Games\BattleGroupVR2\mods\my-missions`
 
-Start the game and open **Options > Mods**. Every file is checked when the game loads. A mission with a mistake is skipped, and the problem is listed on your mod there, with the file name. Station missions show up at stations in Open World. Campaign missions start from a new Open World game, see [Custom Campaigns](Custom-Campaigns).
+Start the game and open **Options > Mods**. Every file is checked when the game loads. A mission with a mistake is skipped, and the problem is listed on your mod there, with the file name. Station missions show up at stations in Open World.
+
+### Troubleshooting
+* **A mission doesn't show up:** open **Options > Mods** and read the errors listed on your mod. The usual causes are a typo in an action or field name, a `next` that points to a missing step, or an action in `spawn` that isn't allowed there (see [Spawning](#actions)).
+* **A campaign doesn't show up:** if any mission in a campaign fails the check, the whole campaign won't load. Fix the mission and the campaign comes back.
+* **A save says "Mod has errors":** the mod is installed but something in it is broken. The save list shows the first error, and the save's details list the mod as "(has errors)". Fix that error and the save loads again.
+* **A save says "Needs mod":** the mod isn't installed. The save's details list it as "(missing)". Install the mod again.
+ Campaign missions start from a new Open World game, see [Custom Campaigns](Custom-Campaigns).
 
 ### Publishing
 Zip the mod folder and upload it to mod.io with **both Windows and Oculus** ticked. It's the same file on both. See [Publishing To mod.io](Publishing-Your-Mod).
