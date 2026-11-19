@@ -168,6 +168,7 @@ Every action has `"do"`. Any action can also have `ifFlags` / `ifNotFlags` to ru
 | `onlyTarget` | fleet, targets (no targets lifts the lock), time |
 | `power` | ship or fleet, mode (`balanced`, `weapons`, `shields`, `engines`), hold, time |
 | `holdFire` | ship or fleet, hold (false lets it fire again), time |
+| `defendArea` | fleet, at, offset, radius (default 4000 m), target (optional ship id to stay near). The fleet patrols the area and fights anything that comes in, like stock guards. A later `hunt` replaces it |
 | `warpAway` | fleet |
 | `invincible` | ship, invincible, time |
 | `giveShip` | ship: joins the player's fleet for good |
