@@ -136,6 +136,7 @@ A faction without its own entry uses `all`, then the stock lists. Sector names a
 | `requiresMods` | mod ids the campaign needs (ship packs etc.). The new game screen warns when one is missing |
 | `hideShips` | ships no fleet, raid or shipyard uses in this campaign |
 | `hideEquipment` | equipment no shop, AI or loot uses. Ships fitted with one get the nearest allowed item |
+| `hideInStores` | equipment station stores never sell, random extras included, e.g. `["Plasma Lance"]`. Unlike `hideEquipment`, AI ships still carry it and it can still drop as loot. It also filters a faction's own `equipment` list |
 | `music` | music mod ids that play in this campaign, see below |
 | `crew` | bridge crew models from crew packs: `{ "mods": ["my-crew"], "helm": "pilot", "tactical": "gunner", "coms": "officer", "misc": ["tech"] }`, see [Custom Bridge Crew](Custom-Bridge-Crew) |
 | `combat` | `{ "timeout": 10, "warpWhileFighting": false }`: how long ships stay "in combat" (stock 60 s) and whether the warp button works during a fight |
