@@ -137,8 +137,8 @@ Every action has `"do"`. Any action can also have `ifFlags` / `ifNotFlags` to ru
 | Action | Fields |
 | --- | --- |
 | `fleet` | id, name, faction, relation (`friendly`, `neutral`, `hostile`), escort (`flagship` or a ship id to form up on) |
-| `ship` | id, fleet, template (class name like `Cargo Frigate` or id like `bgvr-cor`, mod ships work too), name, captain (or gender, for a generated captain), at, offset, invincible, targetable, alwaysVisible, brainOff (AI off), salvage, warpIn (default false), noLaunch (never launches its fighters), standoff (an anchor: the ship arrives at 95% of its weapon range from it) + standoffDistance (fixed meters instead) |
-| `hunters` | id, name, faction, strength (share of the player fleet, 0.5 = half), at, offset, targets (`player`, ship ids, fleet ids), relation, warpIn, canRetreat, standoff + standoffDistance, matchTargets. With `"matchTargets": true` the fleet is worth the targets' combined value times strength (default 1) instead of scaling to the player's fleet, so targets `["convoy", "player"]` matches a convoy plus the player. `noLaunch` (true: the fleet's hangars stay shut and it launches no fighters) |
+| `ship` | id, fleet, template (class name like `Cargo Frigate` or id like `bgvr-cor`, mod ships work too), name, captain (or gender, for a generated captain), at, offset, invincible, targetable, alwaysVisible, brainOff (AI off), salvage, warpIn (default false), noLaunch (never launches its fighters), standoff (an anchor: the ship arrives at 95% of its weapon range from it) + standoffDistance (fixed meters instead), noCapture (true: the ship never counts in capture areas, so a friendly ship that isn't the player's won't contest the player's capture) |
+| `hunters` | id, name, faction, strength (share of the player fleet, 0.5 = half), at, offset, targets (`player`, ship ids, fleet ids), relation, warpIn, canRetreat, standoff + standoffDistance, matchTargets. With `"matchTargets": true` the fleet is worth the targets' combined value times strength (default 1) instead of scaling to the player's fleet, so targets `["convoy", "player"]` matches a convoy plus the player. `noLaunch` (true: the fleet's hangars stay shut and it launches no fighters). `plusShips` (with matchTargets: a list of ship templates whose hull and default gear value is added once on top, e.g. twice the player plus one `Cargo Frigate`) |
 | `guards` | id, name, faction, strength, at, target (ship to guard), radius, relation |
 | `capturers` | id, name, faction, strength, at, target (a container group). They go for your containers, then hunt the player |
 | `support` | id, name, faction, strength (how much the player's side should outweigh the enemy, 1 = even), at, targets, text and who (line played only if ships actually came) |
@@ -151,7 +151,7 @@ Every action has `"do"`. Any action can also have `ifFlags` / `ifNotFlags` to ru
 | Action | Fields | Trigger it fires |
 | --- | --- | --- |
 | `scanArea` | id, at, offset, radius, time, label | `scanned` |
-| `scanShip` | id, ship, radius, time, label | `scanned` |
+| `scanShip` | id, ship, radius, time, label, verb (the word on the marker and objective, default `Scan`, e.g. `Restore`), fixedRate (true: exactly 1 second of progress per second, however many ships are inside), allowLose (false: enemies in the area can't complete it) | `scanned`, `capturing` |
 | `disableShip` | id, ship, systems (`weapons`, `engines`, `shields`; default weapons + engines), label. Shows live system percentages. Once down the ship can't be targeted or destroyed | `disabled` |
 | `disableShips` | id, targets (ship or fleet ids) or ship / fleet, systems, label. Fires when all are down | `disabled` |
 | `destroy` | id, targets or ship / fleet, label, noEscape. A ship that jumps out counts as gone, unless `noEscape` is set | `destroyed`, `escaped` |
@@ -190,6 +190,7 @@ Every action has `"do"`. Any action can also have `ifFlags` / `ifNotFlags` to ru
 | --- | --- |
 | `done` | the step's actions have all finished |
 | `scanned` | scan `ref` is complete |
+| `capturing` | the player's side has started making progress on scan `ref` |
 | `recovered` | every container in group `ref` is recovered or lost |
 | `lost` | the enemy took a container from group `ref`. List it before `recovered` |
 | `disabled` | disableShip / disableShips `ref` is done |
