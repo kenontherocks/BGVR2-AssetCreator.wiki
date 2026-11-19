@@ -47,12 +47,6 @@ See [Custom Stations](Custom-Stations).
 
 A crew pack with two mannequin crew: **Sample Officer** sits at Helm and Tactical, **Sample Specialist** at Coms and every other console. See [Custom Bridge Crew](Custom-Bridge-Crew).
 
-## Rebuilding the samples
-**Tools > BGVR2 > Rebuild Samples** deletes `Assets/Samples` and makes them again from scratch. Don't keep your own work in that folder.
-
-# Join the Discord
-Modding support: https://discord.gg/4aCZ56W
-
 ## Sample Campaign: Lantern Run
 `Samples/sample-campaign` (in the project folder, next to `Assets`)
 
@@ -64,3 +58,8 @@ Missions and campaigns aren't built in Unity, so this one is a plain folder. Cop
 
 See [Custom Missions](Custom-Missions), [Custom Campaigns](Custom-Campaigns) and [Custom Characters](Custom-Characters).
 
+## Rebuilding the samples
+**Tools > BGVR2 > Rebuild Samples** deletes `Assets/Samples` and makes them again from scratch. Don't keep your own work in that folder.
+
+# Join the Discord
+Modding support: https://discord.gg/4aCZ56W
