@@ -58,6 +58,10 @@ Every mission's popups follow the stock rules for the four ways a mission ends: 
 | `equipmentSwap` | `{ "Fighter Bay": "My Fighter Bay" }`: this faction's ships fit the right-hand item instead of the left-hand one |
 | `remove` | `true` takes a story faction out of this campaign: no territory, traffic or relations |
 
+The `player` entry can rename the player's faction too (name, prefix, color and mapColor only).
+
+Once any faction has a `ships` list, factions without one use all the campaign's listed ships combined, never stock ships. Leave every list out to keep stock ships.
+
 You can also **add** factions. Give the entry a new key and `"new": true`:
 
 | Field | What it does |
@@ -98,7 +102,30 @@ Without `map`, the stock galaxy is generated. With it, your campaign builds its 
 | `start` | `sector` (a named sector) or `faction` + `farFrom` + `maxLevel`; `ship`, `fleet` (extra ships), `stations`, `credits`, `fuel` (Jump Fuel; a first mission outside the start sector needs some) |
 | `sectors` | named sectors: `id`, `name`, `faction`, `level` (1-25), `near` / `far` (a faction's capital), `stations`. Missions find them with `"location": { "type": "sector", "sector": "<id>" }` |
 | `stationTables` | faction (or `all`) to stock station type to station looks, to swap in mod stations |
-| `names` | text files in your mod, one name per line: `"sectors": "names/sectors.txt"`, `"ships": { "pirate": "names/pirate.txt" }` |
+| `reveal` | factions or named sector ids that start known on the galaxy map (name and owner shown, not visited), ex `["rebellion", "rebel-haven"]` |
+| `names` | your own name lists, see below |
+
+### Names
+`map.names` points at plain text files in your mod, one name per line (`#` starts a comment):
+
+```json
+"names": {
+  "sectors": "names/sectors.txt",
+  "ships": { "pirate": "names/corsair-ships.txt", "imperium": "names/navy-ships.txt" },
+  "characters": {
+    "pirate": { "male": "names/corsair-male.txt", "female": "names/corsair-female.txt", "last": "names/corsair-last.txt" },
+    "all": { "male": "names/male.txt", "female": "names/female.txt", "last": "names/last.txt" }
+  }
+}
+```
+
+| Field | What it names |
+| --- | --- |
+| `sectors` | sectors on the galaxy map (named sectors from `sectors` keep their own names) |
+| `ships` | faction to a file of ship names |
+| `characters` | faction (or `all`) to `male`, `female` and `last` name files, for generated captains and characters |
+
+A faction without its own entry uses `all`, then the stock lists. Sector names are picked when the galaxy is built at new game; ship and character names are picked whenever a new ship or captain is made. `names` sits inside the `map` block. The `reveal` list and the file names are checked on load, and a missing file or unknown faction shows on your mod in **Options > Mods**. Faction names themselves are set in `factions` (step 3), and your story characters are named in [characters.json](Custom-Characters).
 
 ### 5) Other options
 | Field | What it does |

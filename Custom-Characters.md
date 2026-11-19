@@ -1,6 +1,8 @@
 # Custom Characters
 Characters are the people who talk in your [missions](Custom-Missions): mission givers, captains and anyone else with lines. They live in `characters.json` in your mission mod.
 
+The random captains the game generates are named from stock name lists. A campaign can swap those for its own, see [Custom Campaigns: Names](Custom-Campaigns#names).
+
 ```json
 [
   { "id": "dispatcher", "name": "Mara Quill", "subtitle": "Courier Dispatcher", "gender": "female", "faction": "neutral", "portrait": "portraits/mara.png" },

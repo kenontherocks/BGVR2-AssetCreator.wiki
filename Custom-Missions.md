@@ -68,7 +68,7 @@ Each file in `missions/` is one mission. This one sends the player to a nearby s
 ### How a mission runs
 1. The player accepts it. **brief** plays once.
 2. The player jumps to the mission sector. **spawn** runs every time the sector loads, before the player arrives.
-3. **steps** play in order, starting at the first step (or the last step marked `"checkpoint": true` if the player died or left after reaching it).
+3. **steps** play in order, starting at the first step (or the last step marked `"checkpoint": true` if the player died or left after reaching it). A restart rebuilds only `spawn` and then jumps to the checkpoint, so a checkpoint step can't rely on ships, fleets, `blockWarp` or `invincible` changes from earlier steps.
 4. Each step runs its **actions** one after another. Its **next** triggers are checked every second. The first one that fires goes to its `goto` step, or ends the mission with `"success"` or `"failed"`.
 
 ### Mission fields
@@ -89,7 +89,19 @@ Each file in `missions/` is one mission. This one sends the player to a nearby s
 | `nearby` | a sector near the player |
 | `nearFaction` | a sector near `faction`'s space. `spread` widens the search |
 | `sector` | a named sector from your campaign's map (`"sector": "<id>"`) |
-| `stations` | the player docks at `count` stations (1 to 6) in other sectors, then the steps play wherever they are. Also `range`, `faction`, `label` (objective header) and `visitLines` (popup after each visit but the last). This kind can't use `spawn`, and its steps can only use dialog, objectives, flags, `wait`, `goto` and `complete` |
+
+**Travel goals.** These have no mission sector. The goal shows in the objective list, and once it's met the steps play wherever the player is. `steps` can be left out, then meeting the goal completes the mission. `faction` and `range` pick the stations or sectors, `label` adds a header line.
+
+| `type` | Fields | Goal |
+| --- | --- | --- |
+| `stations` | count (1 to 6), visitLines, visitWho | Dock at that many stations. `visitLines` play after each visit but the last, spoken by the giver or `visitWho` (ex `crew:coms`) |
+| `deliver` | item, qty, given, pickup | Take qty of an item to a station. `given` (default true) puts it in the hold on accept, and losing it fails the mission. `pickup: true` means collect it at another station first |
+| `gather` | item, qty | Have qty of an item in the fleet (cargo already carried counts) |
+| `sectors` | count (1 to 6) | Visit that many nearby sectors |
+| `kill` | target (a faction), qty | Destroy qty ships of that faction, anywhere |
+| `bounty` | prices (`{ "Jump Fuel": 150 }`, credits each) | Dock at a station with any of those items. They're sold there and the reward becomes their value |
+
+Travel missions can't use `spawn`. Their steps can only use dialog, objectives, `setFlag`, `wait`, `goto` and `complete`, and their triggers only `done`, `timer` and `flag`.
 
 ### Who speaks
 `who`, `captain` and `giver` take:
@@ -118,12 +130,12 @@ Every action has `"do"`. Any action can also have `ifFlags` / `ifNotFlags` to ru
 | `objective` | key, text, done (true ticks it off) |
 | `removeObjective` | key |
 
-**Spawning** (these can go in `spawn` too)
+**Spawning** (these, plus `relation`, `invincible` and `holdFire`, can go in `spawn`)
 | Action | Fields |
 | --- | --- |
 | `fleet` | id, name, faction, relation (`friendly`, `neutral`, `hostile`), escort (`flagship` or a ship id to form up on) |
-| `ship` | id, fleet, template (class name like `Cargo Frigate` or id like `bgvr-cor`, mod ships work too), name, captain, at, offset, invincible, targetable, alwaysVisible, brainOff (AI off), salvage, warpIn, noLaunch, standoff (anchor to sit just inside weapon range of) |
-| `hunters` | id, name, faction, strength (share of the player fleet, 0.5 = half), at, offset, targets (`player`, ship ids, fleet ids), relation, warpIn, canRetreat |
+| `ship` | id, fleet, template (class name like `Cargo Frigate` or id like `bgvr-cor`, mod ships work too), name, captain (or gender, for a generated captain), at, offset, invincible, targetable, alwaysVisible, brainOff (AI off), salvage, warpIn (default false), noLaunch (never launches its fighters), standoff (an anchor: the ship arrives at 95% of its weapon range from it) + standoffDistance (fixed meters instead) |
+| `hunters` | id, name, faction, strength (share of the player fleet, 0.5 = half), at, offset, targets (`player`, ship ids, fleet ids), relation, warpIn, canRetreat, standoff + standoffDistance |
 | `guards` | id, name, faction, strength, at, target (ship to guard), radius, relation |
 | `capturers` | id, name, faction, strength, at, target (a container group). They go for your containers, then hunt the player |
 | `support` | id, name, faction, strength (how much the player's side should outweigh the enemy, 1 = even), at, targets, text and who (line played only if ships actually came) |
@@ -137,6 +149,11 @@ Every action has `"do"`. Any action can also have `ifFlags` / `ifNotFlags` to ru
 | --- | --- | --- |
 | `scanArea` | id, at, offset, radius, time, label | `scanned` |
 | `scanShip` | id, ship, radius, time, label | `scanned` |
+| `disableShip` | id, ship, systems (`weapons`, `engines`, `shields`; default weapons + engines), label. Shows live system percentages. Once down the ship can't be targeted or destroyed | `disabled` |
+| `disableShips` | id, targets (ship or fleet ids) or ship / fleet, systems, label. Fires when all are down | `disabled` |
+| `destroy` | id, targets or ship / fleet, label, noEscape. A ship that jumps out counts as gone, unless `noEscape` is set | `destroyed`, `escaped` |
+| `defend` | id, targets or ship / fleet, label, all. Coms calls out their health. Fires when one dies, or every one with `all: true` | `defendLost` |
+| `escort` | id, fleet, at, offset, radius. The fleet flies to the anchor in convoy and jumps out there. Pair it with `defend` | `warpedOut` |
 | `containers` | id, count, at, offset, time, label, allowLose | `recovered`, `lost` |
 | `hold` | id, time, text, at, radius (0 = anywhere) | `holdDone` |
 | `surge` / `stopSurge` | id, every, warning, radius, damage (share of hull) | |
@@ -170,6 +187,11 @@ Every action has `"do"`. Any action can also have `ifFlags` / `ifNotFlags` to ru
 | `scanned` | scan `ref` is complete |
 | `recovered` | every container in group `ref` is recovered or lost |
 | `lost` | the enemy took a container from group `ref`. List it before `recovered` |
+| `disabled` | disableShip / disableShips `ref` is done |
+| `destroyed` | destroy `ref` is done |
+| `escaped` | a ship from destroy `ref` (with `noEscape`) jumped out |
+| `defendLost` | defend `ref` lost its ship (or all of them) |
+| `warpedOut` | every ship of escort `ref` has jumped out |
 | `fleetDestroyed` / `shipDestroyed` | fleet or ship `ref` is gone |
 | `shipDisabled` | ship `ref` has engines and weapons at zero |
 | `holdDone` | hold `ref` is finished |
