@@ -1,0 +1,131 @@
+# Custom Campaigns
+A campaign replaces the Open World storyline with your own chain of [missions](Custom-Missions). Players pick it on the **New Open World** screen. The rest of Open World stays the same: stations still offer side missions, and when the campaign ends the galaxy stays open as a sandbox.
+
+A campaign is a `campaign.json` in a mission mod, next to the `missions` folder. One campaign per mod. The AssetCreator includes a two-mission sample campaign, **Lantern Run**, in `Samples/sample-campaign` to start from. See [Samples](Samples).
+
+### 1) The basics
+```json
+{
+  "title": "Lantern Run",
+  "desc": "Shown on the new game screen.",
+  "giver": "dispatcher",
+  "fledLines": ["The job isn't done. Get back out there when you're ready."],
+  "startFlags": ["guild_contract"],
+  "missions": [
+    { "id": "lantern-run" },
+    { "id": "salvage-claim", "next": { "success": "end", "failed": "end" } }
+  ]
+}
+```
+
+| Field | What it does |
+| --- | --- |
+| `title`, `desc` | shown on the new game screen |
+| `giver` | default giver for missions that don't name one |
+| `fledLines` | default popup lines when the player leaves a mission sector mid-mission |
+| `startFlags` | flags set at new game |
+| `missions` | the storyline, see below |
+
+### 2) Chain the missions
+The campaign starts with the first entry. Each entry's `next` says what comes after:
+* no `next`: the next entry in the list
+* `"next": { "success": "mission-b", "failed": "mission-c" }`: branch on the outcome
+* `"end"` (or empty) ends the campaign
+* leave `failed` out and a failure goes the same way as a success
+
+Set `"offer": { "atStations": false }` on campaign missions. Campaign missions are only started by the campaign, never offered at stations, and can't be aborted.
+
+Every mission's popups follow the stock rules for the four ways a mission ends: success, objective failed, player killed (the mission restarts) and player fled (the giver asks them to go back, and the mission restarts when they return).
+
+### 3) Rename or reshape the factions (optional)
+`factions` changes the stock factions for this campaign only:
+
+```json
+"factions": {
+  "pirate": { "name": "Gravel Corsairs", "prefix": "GCV", "color": "red", "mapColor": "orange" }
+}
+```
+
+| Field | What it does |
+| --- | --- |
+| `name` | faction name in this campaign |
+| `prefix` | ship name prefix, up to 5 letters |
+| `color` | ship colour: white, black, yellow, red, grey, green, blue |
+| `mapColor` | sector colour: red, orange, yellow, blue, green, black, darkRed, teal, bluegreen, purple, grey, white |
+| `ships` | the only ships this faction's fleets, mission enemies and shipyards use (class ids like `bgvr-cor`, class names, or mod ship ids). Empty = stock |
+| `civil` | civilian traffic and mining ships for this faction |
+| `equipment` | the only equipment this faction's stations sell |
+| `equipmentSwap` | `{ "Fighter Bay": "My Fighter Bay" }`: this faction's ships fit the right-hand item instead of the left-hand one |
+| `remove` | `true` takes a story faction out of this campaign: no territory, traffic or relations |
+
+You can also **add** factions. Give the entry a new key and `"new": true`:
+
+| Field | What it does |
+| --- | --- |
+| `new` | `true` |
+| `kind` | `main` (has a capital and territory) or `rebel` (takes sectors from its `parent`) |
+| `parent` | for rebels: the faction they split from |
+| `flag` | flag id, empty = a plain one |
+| `relations` | `{ "imperium": -60 }`, -100 to 100, unlisted = 0 |
+
+Plus the same name, prefix, colour and ship fields as above. Added factions only exist inside your campaign. The stock story and other campaigns never see them, and Conquest never uses mods.
+
+Stock faction keys: `imperium`, `khepri`, `barcid`, `rebellion`, `setesh`, `pirate`.
+
+### 4) Your own galaxy (optional)
+Without `map`, the stock galaxy is generated. With it, your campaign builds its own at new game:
+
+```json
+"map": {
+  "radius": 20, "systems": 180,
+  "sectorScale": 0.75,
+  "factions": ["imperium", "pirate"],
+  "territory": { "imperium": 70 },
+  "relations": { "player": { "pirate": -60 } },
+  "start": { "faction": "imperium", "maxLevel": 10, "ship": "bgvr-assfrig", "credits": 50000, "fuel": 100 },
+  "sectors": [ { "id": "guild-hall", "name": "Lantern Hall", "faction": "neutral", "level": 5, "near": "imperium" } ]
+}
+```
+
+| Field | What it does |
+| --- | --- |
+| `radius`, `systems` | galaxy size. 0 = the size picked on the new game screen |
+| `sectorScale` | size of each sector's battle space, 0.25 to 2 (1 = stock) |
+| `factions` | factions that get territory. The rest get none and are neutral to everyone |
+| `territory` | main faction to % of sectors |
+| `rebels` | rebel faction to `{ "sectors": 10, "spread": "scattered" }` (or `lowest`) |
+| `relations` | faction to faction to -100..100 |
+| `start` | `sector` (a named sector) or `faction` + `farFrom` + `maxLevel`; `ship`, `fleet` (extra ships), `stations`, `credits`, `fuel` (Jump Fuel; a first mission outside the start sector needs some) |
+| `sectors` | named sectors: `id`, `name`, `faction`, `level` (1-25), `near` / `far` (a faction's capital), `stations`. Missions find them with `"location": { "type": "sector", "sector": "<id>" }` |
+| `stationTables` | faction (or `all`) to stock station type to station looks, to swap in mod stations |
+| `names` | text files in your mod, one name per line: `"sectors": "names/sectors.txt"`, `"ships": { "pirate": "names/pirate.txt" }` |
+
+### 5) Other options
+| Field | What it does |
+| --- | --- |
+| `requiresMods` | mod ids the campaign needs (ship packs etc.). The new game screen warns when one is missing |
+| `hideShips` | ships no fleet, raid or shipyard uses in this campaign |
+| `hideEquipment` | equipment no shop, AI or loot uses. Ships fitted with one get the nearest allowed item |
+| `music` | music mod ids that play in this campaign, see below |
+| `crew` | bridge crew models from crew packs: `{ "mods": ["my-crew"], "helm": "pilot", "tactical": "gunner", "coms": "officer", "misc": ["tech"] }`, see [Custom Bridge Crew](Custom-Bridge-Crew) |
+| `combat` | `{ "timeout": 10, "warpWhileFighting": false }`: how long ships stay "in combat" (stock 60 s) and whether the warp button works during a fight |
+
+### Music mods
+A music mod is its own small mod with `"type": "music"` in `mod.json`, a `music.json` and audio files. It only plays in campaigns that list it in `music`.
+
+```json
+{ "mode": "replace", "ambient": ["calm.ogg"], "tension": ["staging.ogg"], "battle": ["fight.ogg"] }
+```
+* `ambient` plays when nothing hostile is around, `tension` when a hostile ship is on sensors, `battle` during a fight. No `tension` list = ambient plays.
+* `replace` drops the stock tracks for any list you fill, `add` mixes yours in.
+* Use OGG. WAV works but costs a lot of memory on Quest.
+
+### Testing
+1. Copy the mod folder into `C:\Users\[yourname]\AppData\LocalLow\SpaceOwl Games\BattleGroupVR2\mods\`.
+2. Start the game and check **Options > Mods**. Mistakes in `campaign.json` (unknown mission, a `next` that points nowhere, a mission that can't be reached, a bad faction or colour) are listed on your mod there, and the campaign is hidden until they're fixed.
+3. Start a **New Open World** game and pick your campaign.
+
+Campaigns are single player for now. A save made with a campaign shows **Needs mod** and can't be loaded if the mod is missing.
+
+### Publishing
+Zip the mod folder and upload it to mod.io with both Windows and Oculus ticked. If your campaign uses ship, crew or music mods, publish those as their own mods and list them in `requiresMods`. See [Publishing To mod.io](Publishing-Your-Mod).

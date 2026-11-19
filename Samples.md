@@ -52,3 +52,15 @@ A crew pack with two mannequin crew: **Sample Officer** sits at Helm and Tactica
 
 # Join the Discord
 Modding support: https://discord.gg/4aCZ56W
+
+## Sample Campaign: Lantern Run
+`Samples/sample-campaign` (in the project folder, next to `Assets`)
+
+Missions and campaigns aren't built in Unity, so this one is a plain folder. Copy it into the game's `mods` folder, start a **New Open World** game and pick **Lantern Run**.
+* `campaign.json` chains two missions and renames the pirates to the **Gravel Corsairs**
+* `characters.json` has two characters with stock portraits
+* `missions/lantern-run.json`: find a missing courier with an area scan, then fight off the raiders that come for him
+* `missions/salvage-claim.json`: recover cargo pods before enemy salvagers grab them, then make a choice that branches the ending
+
+See [Custom Missions](Custom-Missions), [Custom Campaigns](Custom-Campaigns) and [Custom Characters](Custom-Characters).
+

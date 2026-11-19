@@ -1,6 +1,6 @@
 # Welcome to the BGVR2-AssetCreator wiki!
 
-The AssetCreator is a Unity project for making mods for **BattleGroupVR2** on PC VR and Meta Quest: custom ships, stations, weapons, fighter squadrons and bridge crew. One build makes the files for both platforms, and players install mods from inside the game through mod.io.
+The AssetCreator is a Unity project for making mods for **BattleGroupVR2** on PC VR and Meta Quest: custom ships, stations, weapons, fighter squadrons and bridge crew, plus missions and whole campaigns. One build makes the files for both platforms, and players install mods from inside the game through mod.io.
 
 Getting started: [How To Make A Custom Ship](How-To-Make-A-Custom-Ship)
 
@@ -10,6 +10,7 @@ Getting started: [How To Make A Custom Ship](How-To-Make-A-Custom-Ship)
 * [Custom Weapons](Custom-Weapons)
 * [Custom Fighters](Custom-Fighters)
 * [Custom Bridge Crew](Custom-Bridge-Crew)
+* [Custom Missions](Custom-Missions), [Custom Campaigns](Custom-Campaigns) and [Custom Characters](Custom-Characters) (no Unity needed)
 * [Publishing To mod.io](Publishing-Your-Mod)
 * [Samples](Samples) (a finished example of each mod type)
 

@@ -1,0 +1,196 @@
+# Custom Missions
+Missions don't need Unity. A mission mod is a folder of JSON files (plus optional portraits and voice files), so the same files work on PC and Quest. Missions can be offered at stations like stock side missions, or chained into a story with a [campaign](Custom-Campaigns).
+
+A finished example ships with the AssetCreator in the `Samples/sample-campaign` folder (next to `Assets`), see [Samples](Samples).
+
+### 1) Make the mod folder
+```
+my-missions/
+  mod.json              the mod's id, name and type
+  characters.json       your cast (optional), see Custom Characters
+  portraits/*.png       portraits named in characters.json (optional)
+  voice/<character>/    line audio (optional, lines without audio are text only)
+  missions/*.json       one mission per file
+  campaign.json         optional, turns the missions into a storyline
+```
+
+`mod.json`:
+```json
+{
+  "id": "my-missions",
+  "name": "My Missions",
+  "type": "missions",
+  "version": "1.0.0",
+  "author": "you"
+}
+```
+The **id** is lowercase letters, numbers and dashes. Don't change it once you've published, saves remember it.
+
+### 2) Write a mission
+Each file in `missions/` is one mission. This one sends the player to a nearby sector, has them scan an area, then fight off raiders:
+
+```json
+{
+  "id": "lantern-run",
+  "title": "Lantern Run",
+  "desc": "A guild courier went quiet in a nearby sector. Find him before the raiders do.",
+  "giver": "dispatcher",
+  "offer": { "atStations": true },
+  "location": { "type": "nearby" },
+  "outcomes": { "killed": "restart", "successLines": ["He's home safe. Thank you."] },
+  "rewards": { "credits": 20000 },
+
+  "brief": [
+    { "do": "say", "who": "dispatcher", "text": "One of my couriers stopped answering. His last ping came from a sector close to you." }
+  ],
+  "spawn": [
+    { "do": "fleet", "id": "guild", "faction": "neutral", "relation": "friendly" },
+    { "do": "ship", "id": "lantern", "fleet": "guild", "template": "Cargo Frigate", "name": "Lantern",
+      "at": "far", "offset": 6000, "invincible": true, "brainOff": true }
+  ],
+  "steps": [
+    { "id": "search",
+      "actions": [
+        { "do": "say", "who": "crew:coms", "text": "Faint beacon. It's marked on the map." },
+        { "do": "scanArea", "id": "beacon", "at": "ship:lantern", "radius": 6000, "time": 15, "label": "the beacon area" }
+      ],
+      "next": [ { "on": "scanned", "ref": "beacon", "goto": "fight" } ] },
+    { "id": "fight", "checkpoint": true,
+      "actions": [
+        { "do": "hunters", "id": "raiders", "faction": "pirate", "strength": 0.5, "at": "farRight", "targets": ["player", "lantern"] },
+        { "do": "objective", "key": "raiders", "text": "Destroy the raiders" }
+      ],
+      "next": [ { "on": "fleetDestroyed", "ref": "raiders", "goto": "success" } ] }
+  ]
+}
+```
+
+### How a mission runs
+1. The player accepts it. **brief** plays once.
+2. The player jumps to the mission sector. **spawn** runs every time the sector loads, before the player arrives.
+3. **steps** play in order, starting at the first step (or the last step marked `"checkpoint": true` if the player died or left after reaching it).
+4. Each step runs its **actions** one after another. Its **next** triggers are checked every second. The first one that fires goes to its `goto` step, or ends the mission with `"success"` or `"failed"`.
+
+### Mission fields
+| Field | What it does |
+| --- | --- |
+| `id` | lowercase letters, numbers, dashes. Unique inside your mod |
+| `title`, `desc` | shown in the mission list |
+| `giver` | the character who gives the mission and speaks the leave, success and fail popups |
+| `offer` | `atStations` (offered at stations, false = only a campaign or another mission starts it), `stationFactions` (list, empty = any station), `weight`, `repeatable`, `requiresFlags`, `excludeFlags` |
+| `location` | where it happens, see below |
+| `outcomes` | `killed`: `restart` or `fail`. `abortable`. `fledLines`, `successLines`, `failLines`: the giver's popups |
+| `rewards` | `credits`, `setFlags`, `equipment`: list of `{ "title": "LCT2B", "level": 1, "count": 1 }` |
+| `brief`, `spawn`, `steps` | see above |
+
+### Locations
+| `type` | Meaning |
+| --- | --- |
+| `nearby` | a sector near the player |
+| `nearFaction` | a sector near `faction`'s space. `spread` widens the search |
+| `sector` | a named sector from your campaign's map (`"sector": "<id>"`) |
+| `stations` | the player docks at `count` stations (1 to 6) in other sectors, then the steps play wherever they are. Also `range`, `faction`, `label` (objective header) and `visitLines` (popup after each visit but the last). This kind can't use `spawn`, and its steps can only use dialog, objectives, flags, `wait`, `goto` and `complete` |
+
+### Who speaks
+`who`, `captain` and `giver` take:
+* an id from your `characters.json`
+* `giver`, the mission's giver
+* `crew:helm`, `crew:tactical`, `crew:coms`, the player's bridge crew
+* `ship:<id>`, the captain of a ship the mission spawned
+
+Tips from the stock missions:
+* Don't give the same speaker two popups in a row. Split them with another speaker, or merge the lines.
+* Point players to markers on the map, not to directions like "north" or "west".
+* The bridge crew shouldn't interrupt a transmission. Let the caller finish first.
+
+### Anchors
+Where things are placed: `center`, `entry` (where the player arrives), `far`, `farLeft`, `farRight`, `left`, `right`, `nearLeft`, `nearRight`, `player`, `nearPlayer` (10 to 16 km from the player), `ship:<id>`, `toward:<anchor>` (a `nearPlayer` point on the side of another anchor). Add `offset` (meters) for a random spread around it.
+
+### Actions
+Every action has `"do"`. Any action can also have `ifFlags` / `ifNotFlags` to run only when those flags are (or aren't) set.
+
+**Dialog**
+| Action | Fields |
+| --- | --- |
+| `say` | who, text, pauseMs, audio. Waits for the line to finish |
+| `line` | who, text. Doesn't wait |
+| `choice` | who, text, options (list), goto (a step per option), timeout (seconds), default (option index on timeout) |
+| `objective` | key, text, done (true ticks it off) |
+| `removeObjective` | key |
+
+**Spawning** (these can go in `spawn` too)
+| Action | Fields |
+| --- | --- |
+| `fleet` | id, name, faction, relation (`friendly`, `neutral`, `hostile`), escort (`flagship` or a ship id to form up on) |
+| `ship` | id, fleet, template (class name like `Cargo Frigate` or id like `bgvr-cor`, mod ships work too), name, captain, at, offset, invincible, targetable, alwaysVisible, brainOff (AI off), salvage, warpIn, noLaunch, standoff (anchor to sit just inside weapon range of) |
+| `hunters` | id, name, faction, strength (share of the player fleet, 0.5 = half), at, offset, targets (`player`, ship ids, fleet ids), relation, warpIn, canRetreat |
+| `guards` | id, name, faction, strength, at, target (ship to guard), radius, relation |
+| `capturers` | id, name, faction, strength, at, target (a container group). They go for your containers, then hunt the player |
+| `support` | id, name, faction, strength (how much the player's side should outweigh the enemy, 1 = even), at, targets, text and who (line played only if ships actually came) |
+| `flagshipCaptain` | fleet, captain (or gender, voice, subtitle) |
+| `nebulas` | anchors (list), perAnchor, spread |
+| `jamming` / `clearJamming` | value (0 to 1, share of sensor range lost) |
+| `warpInPoint` | at: where the player arrives |
+
+**Objectives**
+| Action | Fields | Trigger it fires |
+| --- | --- | --- |
+| `scanArea` | id, at, offset, radius, time, label | `scanned` |
+| `scanShip` | id, ship, radius, time, label | `scanned` |
+| `containers` | id, count, at, offset, time, label, allowLose | `recovered`, `lost` |
+| `hold` | id, time, text, at, radius (0 = anywhere) | `holdDone` |
+| `surge` / `stopSurge` | id, every, warning, radius, damage (share of hull) | |
+
+**Control**
+| Action | Fields |
+| --- | --- |
+| `ping` / `unping` | target (ship id): marks it on the map |
+| `blockWarp` / `unblockWarp` | stops the player jumping out |
+| `relation` | fleet, target (another fleet, empty = the player), relation |
+| `hunt` | fleet, targets, time (delay) |
+| `onlyTarget` | fleet, targets (no targets lifts the lock), time |
+| `power` | ship or fleet, mode (`balanced`, `weapons`, `shields`, `engines`), hold, time |
+| `holdFire` | ship or fleet, hold (false lets it fire again), time |
+| `warpAway` | fleet |
+| `invincible` | ship, invincible, time |
+| `giveShip` | ship: joins the player's fleet for good |
+| `setFlag` | flag |
+| `credits` | value (negative takes credits) |
+| `giveItem` | name (default `Jump Fuel`), count |
+| `wait` | time (seconds) |
+| `goto` | goto: `["step-id"]` |
+| `complete` | outcome: `success` or `failed` |
+
+### Triggers (`next`)
+`{ "on": "...", "ref": "...", "value": 0, "goto": "step-id" }`. `goto` can also be `success` or `failed`.
+
+| `on` | Fires when |
+| --- | --- |
+| `done` | the step's actions have all finished |
+| `scanned` | scan `ref` is complete |
+| `recovered` | every container in group `ref` is recovered or lost |
+| `lost` | the enemy took a container from group `ref`. List it before `recovered` |
+| `fleetDestroyed` / `shipDestroyed` | fleet or ship `ref` is gone |
+| `shipDisabled` | ship `ref` has engines and weapons at zero |
+| `holdDone` | hold `ref` is finished |
+| `timer` | `value` seconds since the step started |
+| `near` | any player ship is within `value` meters of anchor `ref` |
+| `flag` | flag `ref` is set |
+| `left` | the player jumps out during this step. `goto` must be `success` or `failed` |
+
+### Flags
+Flags are yes/no switches saved with the game. Your mod's flags are kept separate from other mods, so name them however you like. `story:<flag>` reads a stock story flag (read only).
+
+### When the player dies or leaves
+* **Killed**: `restart` keeps the mission and it starts again (from the last checkpoint) next visit. `fail` fails it.
+* **Fled**: the giver says one of the `fledLines` and the mission waits for the player to come back.
+
+### Testing
+Copy the folder to the game's mods folder:
+
+`C:\Users\[yourname]\AppData\LocalLow\SpaceOwl Games\BattleGroupVR2\mods\my-missions`
+
+Start the game and open **Options > Mods**. Every file is checked when the game loads. A mission with a mistake is skipped, and the problem is listed on your mod there, with the file name. Station missions show up at stations in Open World. Campaign missions start from a new Open World game, see [Custom Campaigns](Custom-Campaigns).
+
+### Publishing
+Zip the mod folder and upload it to mod.io with **both Windows and Oculus** ticked. It's the same file on both. See [Publishing To mod.io](Publishing-Your-Mod).

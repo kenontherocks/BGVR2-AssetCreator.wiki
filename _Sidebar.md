@@ -6,6 +6,9 @@
 * [Custom Weapons](Custom-Weapons)
 * [Custom Fighters](Custom-Fighters)
 * [Custom Bridge Crew](Custom-Bridge-Crew)
+* [Custom Missions](Custom-Missions)
+* [Custom Campaigns](Custom-Campaigns)
+* [Custom Characters](Custom-Characters)
 * [Publishing To mod.io](Publishing-Your-Mod)
 * [Samples](Samples)
 
