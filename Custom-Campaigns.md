@@ -56,9 +56,13 @@ Every mission's popups follow the stock rules for the four ways a mission ends: 
 | `civil` | civilian traffic and mining ships for this faction |
 | `equipment` | the only equipment this faction's stations sell |
 | `equipmentSwap` | `{ "Fighter Bay": "My Fighter Bay" }`: this faction's ships fit the right-hand item instead of the left-hand one |
+| `flag` | the faction's flag, built from the stock flag parts: `"background-colour:pattern-colour:icon-colour"` as index numbers. The stock Imperium flag is `"0-16:16-15:84-18"` |
+| `flagImage` | a PNG in your mod (ex `flags/corsairs.png`, square, transparent background) shown instead of the layered flag. Wins over `flag` |
 | `remove` | `true` takes a story faction out of this campaign: no territory, traffic or relations |
 
-The `player` entry can rename the player's faction too (name, prefix, color and mapColor only).
+The `player` entry can rename the player's faction too (name, prefix, color, mapColor, flag and flagImage only).
+
+Flags show on the holomap's ship details panel next to the ship name. They're read from `campaign.json` when shown, so a changed flag also shows in existing saves. A story faction without one keeps its stock flag.
 
 Once any faction has a `ships` list, factions without one use all the campaign's listed ships combined, never stock ships. Leave every list out to keep stock ships.
 
@@ -69,10 +73,9 @@ You can also **add** factions. Give the entry a new key and `"new": true`:
 | `new` | `true` |
 | `kind` | `main` (has a capital and territory) or `rebel` (takes sectors from its `parent`) |
 | `parent` | for rebels: the faction they split from |
-| `flag` | flag id, empty = a plain one |
 | `relations` | `{ "imperium": -60 }`, -100 to 100, unlisted = 0 |
 
-Plus the same name, prefix, colour and ship fields as above. Added factions only exist inside your campaign. The stock story and other campaigns never see them, and Conquest never uses mods.
+Plus the same name, prefix, colour, flag and ship fields as above. A new faction with no `flag` or `flagImage` gets a plain flag. Added factions only exist inside your campaign. The stock story and other campaigns never see them, and Conquest never uses mods.
 
 Stock faction keys: `imperium`, `khepri`, `barcid`, `rebellion`, `setesh`, `pirate`.
 
