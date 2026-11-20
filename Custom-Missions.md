@@ -212,6 +212,7 @@ To park a ship at a station, dock it there. A docked capital ship should usually
 | `defendLost` | defend `ref` lost its ship (or all of them) |
 | `warpedOut` | every ship of escort `ref` has jumped out |
 | `fleetDestroyed` / `shipDestroyed` | fleet or ship `ref` is gone |
+| `noEnemies` | every hostile fleet the mission spawned has died or jumped out (no `ref`). E.g. `warpAway` the enemy fleets, then `{ "on": "noEnemies", "goto": "debrief" }` |
 | `shipDisabled` | ship `ref` has engines and weapons at zero |
 | `holdDone` | hold `ref` is finished |
 | `timer` | `value` seconds since the step started |
