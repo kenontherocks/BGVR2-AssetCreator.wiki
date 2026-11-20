@@ -89,6 +89,7 @@ Each file in `missions/` is one mission. This one sends the player to a nearby s
 | `nearby` | a sector near the player |
 | `nearFaction` | a sector near `faction`'s space. `spread` widens the search |
 | `sector` | a named sector from your campaign's map (`"sector": "<id>"`) |
+| `nearSector` | a fresh sector one jump away from a named sector on your campaign's map (`"sector": "<id>"`), instead of that sector itself. Good for an ambush on the way to a story location |
 
 **Travel goals.** These have no mission sector. The goal shows in the objective list, and once it's met the steps play wherever the player is. `steps` can be left out, then meeting the goal completes the mission. `faction` and `range` pick the stations or sectors, `label` adds a header line.
 
