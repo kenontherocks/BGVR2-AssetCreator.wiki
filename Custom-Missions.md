@@ -217,6 +217,7 @@ To park a ship at a station, dock it there. A docked capital ship should usually
 | `noEnemies` | every hostile fleet the mission spawned has died or jumped out (no `ref`). E.g. `warpAway` the enemy fleets, then `{ "on": "noEnemies", "goto": "debrief" }` |
 | `shipDisabled` | ship `ref` has engines and weapons at zero |
 | `shipHull` | ship `ref`'s hull is at or below `value` (a share, default 0.5), or the ship is gone. E.g. `{ "on": "shipHull", "ref": "flagship", "value": 0.75, "goto": "reserves" }` |
+| `shipShield` | any one of ship `ref`'s six shield arcs is at or below `value` (a share, default 0.5), or the ship is gone. E.g. `{ "on": "shipShield", "ref": "flagship", "value": 0.5, "goto": "reinforcements" }` |
 | `holdDone` | hold `ref` is finished |
 | `timer` | `value` seconds since the step started |
 | `near` | any player ship is within `value` meters of anchor `ref` |
