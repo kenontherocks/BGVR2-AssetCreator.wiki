@@ -148,7 +148,7 @@ If an action's `faction` isn't on the current save's map (for example, a save ma
 | `flagshipCaptain` | fleet, captain (or gender, voice, subtitle) |
 | `nebulas` | anchors (list), perAnchor, spread |
 | `jamming` / `clearJamming` | value (0 to 1, share of sensor range lost) |
-| `warpInPoint` | at: where the player arrives |
+| `warpInPoint` | at: where the player arrives (default `entry`). Optional standoff (an anchor such as `ship:<id>` for a ship spawned earlier in `spawn`): the player drops in just outside that ship's longest weapon range (110%), on the side of `at`, or `standoffDistance` meters from it if set. E.g. `{ "do": "warpInPoint", "at": "entry", "standoff": "ship:fortress" }` |
 
 To park a ship at a station, dock it there. A docked capital ship should usually also be `immobile` and `brainOff`:
 ```json
