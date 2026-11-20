@@ -134,6 +134,8 @@ Every action has `"do"`. Any action can also have `ifFlags` / `ifNotFlags` to ru
 
 `spawn` runs while the sector loads, so it only takes `fleet`, `ship`, `hunters`, `guards`, `flagshipCaptain`, `nebulas`, `jamming`, `warpInPoint`, `relation`, `invincible`, `targetable`, `shields` and `holdFire`. Anything else, such as `capturers`, `support` or `defendArea`, goes at the start of your first step instead. A mission that breaks this fails the check and is skipped.
 
+If an action's `faction` isn't on the current save's map (for example, a save made before a campaign added that faction), its ships spawn as Marauders instead.
+
 | Action | Fields |
 | --- | --- |
 | `fleet` | id, name, faction, relation (`friendly`, `neutral`, `hostile`), escort (`flagship` or a ship id to form up on) |
@@ -171,7 +173,7 @@ To park a ship at a station, dock it there. A docked capital ship should usually
 | --- | --- |
 | `ping` / `unping` | target (ship id): marks it on the map |
 | `blockWarp` / `unblockWarp` | stops the player jumping out |
-| `relation` | fleet, target (another fleet, empty = the player), relation |
+| `relation` | fleet, target (another fleet, empty = the player), relation. If the `target` fleet doesn't exist, nothing changes and a warning goes to the log |
 | `hunt` | fleet, targets, time (delay) |
 | `onlyTarget` | fleet, targets (no targets lifts the lock), time |
 | `power` | ship or fleet, mode (`balanced`, `weapons`, `shields`, `engines`), hold, time |

@@ -75,7 +75,7 @@ You can also **add** factions. Give the entry a new key and `"new": true`:
 | `parent` | for rebels: the faction they split from |
 | `relations` | `{ "imperium": -60 }`, -100 to 100, unlisted = 0 |
 
-Plus the same name, prefix, colour, flag and ship fields as above. A new faction with no `flag` or `flagImage` gets a plain flag. Added factions only exist inside your campaign. The stock story and other campaigns never see them, and Conquest never uses mods.
+Plus the same name, prefix, colour, flag and ship fields as above. A new faction with no `flag` or `flagImage` gets a plain flag. Added factions only exist inside your campaign, and they only join the map when a new game starts. Older saves of the campaign won't have them, and mission ships of that faction spawn as Marauders there. The stock story and other campaigns never see them, and Conquest never uses mods.
 
 Stock faction keys: `imperium`, `khepri`, `barcid`, `rebellion`, `setesh`, `pirate`.
 
