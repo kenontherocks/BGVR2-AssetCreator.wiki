@@ -80,6 +80,16 @@ In the scene view, weapon slots are drawn as orange boxes and component slots as
 
 ![](images/ship-slot.png)
 
+**Hangar slots.** A slot tagged `hangar` launches fighters from where the slot sits. Set its **Misc Info** field to pick the bay layout:
+
+| Misc Info | Layout |
+| --- | --- |
+| `singleforward` (or empty) | one bay facing forward |
+| `doubleforward` | two bays side by side, 20 m apart, both facing forward |
+| `doubleside` | two bays back to back, launching out to each side |
+
+Type the value exactly. A typo quietly falls back to one forward bay.
+
 ### 9) Fill out the ship stats
 Select the root and fill out **ModShip**. Hover over each field for a tooltip.
 * **Class Id** is your ship's unique id: lowercase letters, numbers and dashes, ex `falcon-destroyer`. It's also the name of the mod, so don't change it once you've published.
