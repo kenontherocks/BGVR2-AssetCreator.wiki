@@ -52,7 +52,7 @@ Every mission's popups follow the stock rules for the four ways a mission ends: 
 | `prefix` | ship name prefix, up to 5 letters |
 | `color` | ship colour: white, black, yellow, red, grey, green, blue |
 | `mapColor` | sector colour: red, orange, yellow, blue, green, black, darkRed, teal, bluegreen, purple, grey, white |
-| `ships` | the only ships this faction's fleets, mission enemies and shipyards use (class ids like `bgvr-cor`, class names, or mod ship ids). Empty = stock |
+| `ships` | the only ships this faction's fleets, mission enemies, shipyards and station Build Ship (blueprint) menus use (class ids like `bgvr-cor`, class names, or mod ship ids). Empty = stock |
 | `civil` | civilian traffic and mining ships for this faction |
 | `equipment` | the only equipment this faction's stations sell |
 | `equipmentSwap` | `{ "Fighter Bay": "My Fighter Bay" }`: this faction's ships fit the right-hand item instead of the left-hand one |
@@ -134,7 +134,8 @@ A faction without its own entry uses `all`, then the stock lists. Sector names a
 | Field | What it does |
 | --- | --- |
 | `requiresMods` | mod ids the campaign needs (ship packs etc.). The new game screen warns when one is missing |
-| `hideShips` | ships no fleet, raid or shipyard uses in this campaign |
+| `hideShips` | ships no fleet, raid, shipyard or Build Ship menu uses in this campaign |
+| `sideMissionRewards` | number that multiplies the credits of stock side missions offered at stations, e.g. `1.5`. Leave it out (or `1`) for stock rewards. Story and mod missions keep their own rewards |
 | `hideEquipment` | equipment no shop, AI or loot uses. Ships fitted with one get the nearest allowed item |
 | `hideInStores` | equipment station stores never sell, random extras included, e.g. `["Plasma Lance"]`. Unlike `hideEquipment`, AI ships still carry it and it can still drop as loot. It also filters a faction's own `equipment` list |
 | `music` | music mod ids that play in this campaign, see below |

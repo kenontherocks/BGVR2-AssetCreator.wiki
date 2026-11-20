@@ -211,7 +211,7 @@ To park a ship at a station, dock it there. A docked capital ship should usually
 | `timer` | `value` seconds since the step started |
 | `near` | any player ship is within `value` meters of anchor `ref` |
 | `flag` | flag `ref` is set |
-| `left` | the player jumps out during this step. `goto` must be `success` or `failed` |
+| `left` | the player jumps out during this step. `goto` must be `success` or `failed`. It resolves once the player's fleet is inside the warp tunnel, not when the jump starts |
 
 ### Flags
 Flags are yes/no switches saved with the game. Your mod's flags are kept separate from other mods, so name them however you like. `story:<flag>` reads a stock story flag (read only).
