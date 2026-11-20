@@ -132,7 +132,7 @@ Every action has `"do"`. Any action can also have `ifFlags` / `ifNotFlags` to ru
 
 **Spawning**
 
-`spawn` runs while the sector loads, so it only takes `fleet`, `ship`, `hunters`, `guards`, `flagshipCaptain`, `nebulas`, `jamming`, `warpInPoint`, `relation`, `invincible`, `targetable`, `shields` and `holdFire`. Anything else, such as `capturers`, `support` or `defendArea`, goes at the start of your first step instead. A mission that breaks this fails the check and is skipped.
+`spawn` runs while the sector loads, so it only takes `fleet`, `ship`, `hunters`, `guards`, `flagshipCaptain`, `nebulas`, `jamming`, `warpInPoint`, `relation`, `invincible`, `targetable`, `shields`, `holdFire` and `farewell`. Anything else, such as `capturers`, `support` or `defendArea`, goes at the start of your first step instead. A mission that breaks this fails the check and is skipped.
 
 If an action's `faction` isn't on the current save's map (for example, a save made before a campaign added that faction), its ships spawn as Marauders instead.
 
@@ -186,6 +186,7 @@ To park a ship at a station, dock it there. A docked capital ship should usually
 | `invincible` | ship, invincible, time |
 | `targetable` | ship, targetable (default true; false: the ship can't be targeted or selected). E.g. a station spawned with `"targetable": false` can join the fight later with `{ "do": "targetable", "ship": "station", "targetable": true }` |
 | `shields` | ship, up (default true). `false` empties the ship's shields and stops them recharging; `true` lets them recharge normally again |
+| `farewell` | ship, who (default `ship:<id>`), text, value (hull share that triggers the line, default 0.2), flag (set if the ship dies). The ship says its line once, when its hull drops that low or it dies, without pausing the step. A later mission can leave the ship out with `ifNotFlags` on that flag. E.g. `{ "do": "farewell", "ship": "lantern", "text": "Hull's breaking up. It was an honour, Captain.", "flag": "lantern_lost" }` |
 | `giveShip` | ship: joins the player's fleet for good |
 | `setFlag` | flag |
 | `credits` | value (negative takes credits) |
