@@ -80,15 +80,15 @@ In the scene view, weapon slots are drawn as orange boxes and component slots as
 
 ![](images/ship-slot.png)
 
-**Hangar slots.** A slot tagged `hangar` launches fighters from where the slot sits. Set its **Misc Info** field to pick the bay layout:
+**Hangar slots.** A slot tagged `hangar` launches fighters from where the slot sits. Pick the bay layout from its **Bay Layout** dropdown:
 
-| Misc Info | Layout |
+| Bay Layout | Bays |
 | --- | --- |
-| `singleforward` (or empty) | one bay facing forward |
-| `doubleforward` | two bays side by side, 20 m apart, both facing forward |
-| `doubleside` | two bays back to back, launching out to each side |
+| Single Forward (default) | one bay facing forward |
+| Double Forward | two bays side by side, 20 m apart, both facing forward |
+| Double Side | two bays back to back, launching out to each side |
 
-Type the value exactly. A typo quietly falls back to one forward bay.
+The dropdown stores the value in the slot's Misc Info as `singleforward`, `doubleforward` or `doubleside`. If it finds a value it doesn't know, it shows a warning. Slots that aren't hangars keep a plain Misc Info text field.
 
 ### 9) Fill out the ship stats
 Select the root and fill out **ModShip**. Hover over each field for a tooltip.
