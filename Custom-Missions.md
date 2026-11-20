@@ -132,7 +132,7 @@ Every action has `"do"`. Any action can also have `ifFlags` / `ifNotFlags` to ru
 
 **Spawning**
 
-`spawn` runs while the sector loads, so it only takes `fleet`, `ship`, `hunters`, `guards`, `flagshipCaptain`, `nebulas`, `jamming`, `warpInPoint`, `relation`, `invincible`, `targetable` and `holdFire`. Anything else, such as `capturers`, `support` or `defendArea`, goes at the start of your first step instead. A mission that breaks this fails the check and is skipped.
+`spawn` runs while the sector loads, so it only takes `fleet`, `ship`, `hunters`, `guards`, `flagshipCaptain`, `nebulas`, `jamming`, `warpInPoint`, `relation`, `invincible`, `targetable`, `shields` and `holdFire`. Anything else, such as `capturers`, `support` or `defendArea`, goes at the start of your first step instead. A mission that breaks this fails the check and is skipped.
 
 | Action | Fields |
 | --- | --- |
@@ -181,6 +181,7 @@ To park a ship at a station, dock it there. A docked capital ship should usually
 | `warpAway` | fleet |
 | `invincible` | ship, invincible, time |
 | `targetable` | ship, targetable (default true; false: the ship can't be targeted or selected). E.g. a station spawned with `"targetable": false` can join the fight later with `{ "do": "targetable", "ship": "station", "targetable": true }` |
+| `shields` | ship, up (default true). `false` empties the ship's shields and stops them recharging; `true` lets them recharge normally again |
 | `giveShip` | ship: joins the player's fleet for good |
 | `setFlag` | flag |
 | `credits` | value (negative takes credits) |
