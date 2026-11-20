@@ -140,7 +140,7 @@ If an action's `faction` isn't on the current save's map (for example, a save ma
 | --- | --- |
 | `fleet` | id, name, faction, relation (`friendly`, `neutral`, `hostile`), escort (`flagship` or a ship id to form up on) |
 | `ship` | id, fleet, template (class name like `Cargo Frigate` or id like `bgvr-cor`, mod ships work too), name, captain (or gender, for a generated captain), at, offset, invincible, targetable, alwaysVisible, brainOff (AI off), salvage, warpIn (default false), noLaunch (never launches its fighters), standoff (an anchor: the ship arrives at 95% of its weapon range from it) + standoffDistance (fixed meters instead), immobile (true: max speed 0, the ship never moves), dockTo (id of a ship spawned earlier, usually a station: the new ship spawns in a berth on it) + dockOffset (`[x, y, z]` in meters, in the dockTo ship's local space) + dockYaw (degrees, relative to the dockTo ship's facing), noCapture (true: the ship never counts in capture areas, so a friendly ship that isn't the player's won't contest the player's capture) |
-| `hunters` | id, name, faction, strength (share of the player fleet, 0.5 = half), at, offset, targets (`player`, ship ids, fleet ids), relation, warpIn, canRetreat, standoff + standoffDistance, matchTargets. With `"matchTargets": true` the fleet is worth the targets' combined value times strength (default 1) instead of scaling to the player's fleet, so targets `["convoy", "player"]` matches a convoy plus the player. `noLaunch` (true: the fleet's hangars stay shut and it launches no fighters). `plusShips` (with matchTargets: a list of ship templates whose hull and default gear value is added once on top, e.g. twice the player plus one `Cargo Frigate`) |
+| `hunters` | id, name, faction, strength (share of the player fleet, 0.5 = half), at, offset, targets (`player`, ship ids, fleet ids), relation, warpIn, canRetreat, standoff + standoffDistance, matchTargets. With `"matchTargets": true` the fleet is worth the targets' combined value times strength (default 1) instead of scaling to the player's fleet, so targets `["convoy", "player"]` matches a convoy plus the player. `noLaunch` (true: the fleet's hangars stay shut and it launches no fighters). `excludeShips` (ship templates the generated fleet never uses: class names, `bgvr-` ids or mod ship ids, e.g. `["Cargo Frigate"]`; ignored if leaving them out would leave nothing to spawn). `plusShips` (with matchTargets: a list of ship templates whose hull and default gear value is added once on top, e.g. twice the player plus one `Cargo Frigate`) |
 | `guards` | id, name, faction, strength, at, target (ship to guard), radius, relation |
 | `capturers` | id, name, faction, strength, at, target (a container group). They go for your containers, then hunt the player |
 | `support` | id, name, faction, strength (how much the player's side should outweigh the enemy, 1 = even), at, targets, text and who (line played only if ships actually came) |
@@ -153,6 +153,8 @@ To park a ship at a station, dock it there. A docked capital ship should usually
 ```json
 { "do": "ship", "id": "flagship", "fleet": "yard", "template": "Cargo Frigate", "dockTo": "shipyard", "dockOffset": [0, 300, 720], "dockYaw": 0, "immobile": true, "brainOff": true }
 ```
+
+`hunters` and `fleet` actions that share the same `name` merge into one fleet. That's handy for an escort that joins a ship you placed yourself, with `excludeShips` keeping it from bringing a second ship of the same class.
 
 **Objectives**
 | Action | Fields | Trigger it fires |
