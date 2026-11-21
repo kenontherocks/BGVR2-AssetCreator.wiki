@@ -25,6 +25,7 @@ To make the **holo** model, select the prefab and use **Tools > BGVR2 > Make Hol
 * **Squadron Size**: craft per squadron, up to 12 (stock is 6)
 * **Weapon**: a stock small weapon like `LBT`, `LCT` or `LML`, or one of your mod's weapons
 * Death sounds, an engine loop, and flare colour options
+* **Hit Size** (width, height, length in meters, centred on the craft with the nose along +Z) is the box that shots have to hit. Leave it at 0,0,0 to keep the stock hit sphere (6 to 7 m across). To fill it in from your model, right-click the **ModFighter** component and pick **Fit Hit Size To Model**, or select one or more fighter prefabs and use **Tools > BGVR2 > Fit Fighter Hit Size**. Both measure the renderers under **body**. Try it on the **Sample Fighter Wing** from [Samples](Samples).
 
 ### 4) Give your ship a hangar
 Add a slot with the `hangar` tag and set its **Default Equipment** to your squadron's **Title**.
