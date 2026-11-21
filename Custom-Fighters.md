@@ -27,6 +27,11 @@ To make the **holo** model, select the prefab and use **Tools > BGVR2 > Make Hol
 * Death sounds, an engine loop, and flare colour options
 * **Hit Size** (width, height, length in meters, centred on the craft with the nose along +Z) is the box that shots have to hit. Leave it at 0,0,0 to keep the stock hit sphere (6 to 7 m across). To fill it in from your model, right-click the **ModFighter** component and pick **Fit Hit Size To Model**, or select one or more fighter prefabs and use **Tools > BGVR2 > Fit Fighter Hit Size**. Both measure the renderers under **body**. Try it on the **Sample Fighter Wing** from [Samples](Samples).
 
+> [!WARNING]
+> **If your mod's weapons are mainly projectiles (bolts, cannons) rather than beams or missiles, make fighter hit boxes huge, several times the model's size, or almost nothing will ever hit your fighters.**
+
+The **ModFighter** inspector shows the same warning at the top, with your model's size and buttons that set **Hit Size** to the model size, x2 or x4.
+
 ### 4) Give your ship a hangar
 Add a slot with the `hangar` tag and set its **Default Equipment** to your squadron's **Title**.
 
