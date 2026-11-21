@@ -134,6 +134,7 @@ A faction without its own entry uses `all`, then the stock lists. Sector names a
 | Field | What it does |
 | --- | --- |
 | `requiresMods` | mod ids the campaign needs (ship packs etc.). The new game screen warns when one is missing |
+| `events` | [events](Custom-Missions#events) that run in every mission of the campaign, on top of each mission's own. A `ref` that a mission doesn't spawn simply never fires there |
 | `hideShips` | ships no fleet, raid, shipyard or Build Ship menu uses in this campaign |
 | `sideMissionRewards` | number that multiplies the credits of stock side missions offered at stations, e.g. `1.5`. Leave it out (or `1`) for stock rewards. Story and mod missions keep their own rewards |
 | `hideEquipment` | equipment no shop, AI or loot uses. Ships fitted with one get the nearest allowed item |

@@ -187,7 +187,7 @@ To park a ship at a station, dock it there. A docked capital ship should usually
 | `invincible` | ship, invincible, time |
 | `targetable` | ship, targetable (default true; false: the ship can't be targeted or selected). E.g. a station spawned with `"targetable": false` can join the fight later with `{ "do": "targetable", "ship": "station", "targetable": true }` |
 | `shields` | ship, up (default true). `false` empties the ship's shields and stops them recharging; `true` lets them recharge normally again |
-| `farewell` | ship, who (default `ship:<id>`), text, value (hull share that triggers the line, default 0.2), flag (set if the ship dies). The ship says its line once, when its hull drops that low or it dies, without pausing the step. A later mission can leave the ship out with `ifNotFlags` on that flag. E.g. `{ "do": "farewell", "ship": "lantern", "text": "Hull's breaking up. It was an honour, Captain.", "flag": "lantern_lost" }` |
+| `farewell` | ship, who (default `ship:<id>`), text, value (hull share that triggers the line, default 0.2), flag (set if the ship dies). The ship says its line once, when its hull drops that low or it dies, without pausing the step. For a line on death, an [event](#events) with `shipDestroyed` is the better choice. A later mission can leave the ship out with `ifNotFlags` on that flag. E.g. `{ "do": "farewell", "ship": "lantern", "text": "Hull's breaking up. It was an honour, Captain.", "flag": "lantern_lost" }` |
 | `giveShip` | ship: joins the player's fleet for good |
 | `setFlag` | flag |
 | `credits` | value (negative takes credits) |
@@ -223,6 +223,23 @@ To park a ship at a station, dock it there. A docked capital ship should usually
 | `near` | any player ship is within `value` meters of anchor `ref` |
 | `flag` | flag `ref` is set |
 | `left` | the player jumps out during this step. `goto` must be `success` or `failed`. It resolves once the player's fleet is inside the warp tunnel, not when the jump starts |
+
+### Events
+An event is a trigger plus a list of actions. It can fire during any step without changing the step, and it fires at most once per mission run. Use events for things that can happen at any time, like a line and a flag when an ally dies. Put an `events` list next to `steps`:
+
+```json
+"events": [
+  { "on": "shipDestroyed", "ref": "lantern", "actions": [
+    { "do": "say", "who": "courier", "text": "Lantern's breaking up. Get clear, Captain!" },
+    { "do": "setFlag", "flag": "lantern_lost" }
+  ]}
+]
+```
+
+* Any trigger works except `done`, `timer` and `left`, which only make sense for a step. Every trigger except `scanCount` and `noEnemies` needs a `ref`.
+* An event has no `goto`, and it can't contain `goto` or `choice` actions.
+* For a line from a ship that may already be dead, use a character id from characters.json for `who`, not `ship:<id>`.
+* Campaigns can add events to every mission too, see [Custom Campaigns](Custom-Campaigns#5-other-options).
 
 ### Flags
 Flags are yes/no switches saved with the game. Your mod's flags are kept separate from other mods, so name them however you like. `story:<flag>` reads a stock story flag (read only).
