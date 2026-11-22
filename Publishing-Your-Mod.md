@@ -16,7 +16,11 @@ Go to [mod.io/g/bgvr2](https://mod.io/g/bgvr2), sign in, then press **Add > Mod*
 * **Mod listing image** is the logo. Use your `preview.png` from the build (16:9, at least 512x288).
 * **Description** is the long text on the mod's page. Say what the ship is, its role and anything special about it.
 
-Further down, tick the **Type** tag that fits your mod and pick the visibility:
+Further down, pick the **Type** tag that matches the `type` in your mod.json: **Ship**, **Weapons**, **Bridge**, **Mission** (missions and campaigns), **Crew** or **Music**. The in-game mods list (**Options > Mods**) filters by this tag with the filter button next to Prev/Next. Untagged mods only show under **All** and **Other**.
+
+If your mod may go in a mod.io collection, tick **Allow in collections** under **Community options**. Mods created through the mod.io API have it off.
+
+Then pick the visibility:
 
 ![](images/modio-add-mod-tags.png)
 
