@@ -153,6 +153,22 @@ A music mod is its own small mod with `"type": "music"` in `mod.json`, a `music.
 * `replace` drops the stock tracks for any list you fill, `add` mixes yours in.
 * Use OGG. WAV works but costs a lot of memory on Quest.
 
+### Packs inside a campaign mod
+A campaign can carry the crew, music or ship packs it needs, so players get one download. Put each pack, exactly as built, in an `include/<id>/` folder inside the campaign:
+
+```
+my-campaign/
+  mod.json, campaign.json, missions/ ...
+  include/my-crew/     (mod.json + windows/ android/ bundles)
+  include/my-music/    (mod.json + music.json + tracks)
+```
+
+* The game loads each included pack as a normal mod after all the others. **Options > Mods** lists it under the campaign.
+* `campaign.json` refers to included packs by their id, the same as separate mods. Removing the campaign removes them too.
+* Only campaign mods (mod.json `type` `missions`) can include packs, and an included pack can't include more.
+* If a pack with the same id is also installed on its own, that separate copy is used.
+* Upload the campaign once with the **Mission** tag. The included packs don't need their own mod.io entries.
+
 ### Testing
 1. Copy the mod folder into `C:\Users\[yourname]\AppData\LocalLow\SpaceOwl Games\BattleGroupVR2\mods\`.
 2. Start the game and check **Options > Mods**. Mistakes in `campaign.json` (unknown mission, a `next` that points nowhere, a mission that can't be reached, a bad faction or colour) are listed on your mod there, and the campaign is hidden until they're fixed.
@@ -167,4 +183,4 @@ Campaigns are single player for now. A save made with a campaign can't be loaded
 See [Troubleshooting](Custom-Missions#troubleshooting) on the Custom Missions page.
 
 ### Publishing
-Zip the mod folder and upload it to mod.io with both Windows and Oculus ticked. If your campaign uses ship, crew or music mods, publish those as their own mods and list them in `requiresMods`. See [Publishing To mod.io](Publishing-Your-Mod).
+Zip the mod folder and upload it to mod.io with both Windows and Oculus ticked. If your campaign uses ship, crew or music mods, either [pack them inside the campaign](#packs-inside-a-campaign-mod) or publish them as their own mods and list them in `requiresMods`. See [Publishing To mod.io](Publishing-Your-Mod).
